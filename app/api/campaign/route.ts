@@ -1,3 +1,4 @@
+import { checkDemoAccess } from '../../../lib/demo-access';
 import { readCampaignConfig } from '../../../lib/campaign-config';
 import { NextResponse } from 'next/server';
 import { unavailableSnapshot } from '../../../lib/campaign';
@@ -5,12 +6,15 @@ import { readVerifiedCampaign } from '../../../lib/verified-campaign';
 import { paginateGifts, positiveInteger } from '../../../lib/gift-page';
 
 export const dynamic = 'force-dynamic';
-const headers = { 'Cache-Control': 'no-store' };
+const headers = { 'Cache-Control': 'private, no-store' };
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const requested = positiveInteger(params.get('page'), 1, 1_000_000);
-  const { mode, simulationEnabled } = readCampaignConfig();
+  const config = readCampaignConfig();
+  const denied = checkDemoAccess(request, config);
+  if (denied) return denied;
+  const { mode, simulationEnabled } = config;
   if (mode === 'demo') {
     const { demoSnapshot, maxSimulatedGifts } = await import('../../../lib/demo');
     const simulated = simulationEnabled ? positiveInteger(params.get('simulate'), 0, maxSimulatedGifts) : 0;

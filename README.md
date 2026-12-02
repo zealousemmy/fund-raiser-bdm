@@ -17,29 +17,23 @@ Copy `.env.example` to `.env.local` to enable demonstrations. Local development 
 
 ## Campaign configuration
 
-| Environment | `BDM_CAMPAIGN_MODE` | `BDM_PAYMENTS_ENABLED` |
+| Server-side variable | Dedicated Vercel demo project | Official live project before payment approval |
 | --- | --- | --- |
-| Local development or protected Vercel Preview | `demo` | `false` |
-| Approved production | `live` | `false` until the payment integration is implemented and approved |
+| `BDM_CAMPAIGN_MODE` | `demo` | `live` |
+| `BDM_PAYMENTS_ENABLED` | `false` | `false` |
+| `BDM_DEMO_HOSTNAME` | `fundraiser-bdm-host.vercel.app` | Unset |
+| `BDM_DEMO_PASSWORD` | Generate a fresh secret with `openssl rand -hex 32` | Unset |
 
-Use server-side variables. Demo requires the exact value `false` and either local development or the Vercel-provided `VERCEL_ENV=preview`. The donation simulation control and its query parameters are active only in local development. Production rejects demo mode even when both application variables are set to the demo values. Missing or invalid settings show unavailable totals and disable checkout. Live mode reads only the verified adapter, which currently has no source. Every current build keeps real payments disabled.
+The hosted demo is independent of `VERCEL_ENV` and works in either Vercel Preview or Production on the dedicated review project. Set all four variables in the Vercel environment that serves the exact configured hostname. Demo hostnames must be a single project hostname under `.vercel.app` or `127.0.0.1` for local production tests. Hosted demo requests to other hosts return 404. Use the username `leadership` with the generated password and share it privately with reviewers. Use HTTPS on Vercel. Rotate the shared password after the review. Missing or invalid hosted settings keep fictional records and checkout unavailable. Live mode uses the verified adapter only, which currently has no connected source.
 
-To exercise a production build on loopback with the Preview runtime settings:
+Local development on loopback can use the two campaign variables alone. To test a production build locally, run `npm run build`, set the two demo campaign variables, set `BDM_DEMO_HOSTNAME=127.0.0.1` and export a throwaway generated `BDM_DEMO_PASSWORD`, then run `npm start -- --hostname 127.0.0.1`. Local gift simulation is available only in development without hosted credentials.
 
-```sh
-npm run build
-VERCEL=1 VERCEL_ENV=preview BDM_CAMPAIGN_MODE=demo BDM_PAYMENTS_ENABLED=false npm start -- --hostname 127.0.0.1
-```
+## Protected Vercel review
 
-Check `/api/campaign` for a 5,000,000-cent goal, 2,845,000 cents raised, 186 contributions and six fictional gifts on its first page. Check page two and the checkout. Repeat with `BDM_CAMPAIGN_MODE=live`, with the campaign variables absent, and with `VERCEL_ENV=production` and the demo variables. In each of those cases the current adapter returns null totals and an empty feed, and `/api/health` reports payments disabled. Remove any local dotenv overrides when testing missing configuration.
-
-## Protected Vercel preview
-
-1. Push to the dedicated private GitHub repository. Use a review branch when Git deployment is enabled. Import or link the existing dedicated Vercel project with the Next.js preset and Node 22.x. Keep the first deployment in the Preview environment.
-2. Before deploying, enable **Vercel Authentication** with **Standard Protection** under Deployment Protection. Give ministry reviewers authorized access. Keep the official giving domain disconnected.
-3. Enable **Automatically expose System Environment Variables**. Set `BDM_CAMPAIGN_MODE=demo` and `BDM_PAYMENTS_ENABLED=false` in **Preview** only. Vercel sets `VERCEL_ENV` automatically.
-4. Deploy the review branch as Preview, or use `vercel deploy` from the linked checkout. Verify that signed-out requests to both `/` and `/api/campaign` require authentication. Then verify the website and API as an authorized reviewer. Check the robots header, counters, progress bar, contributor pagination, anonymous gifts, carousels, navigation, checkout, photography and social links on desktop and mobile. Test checkout through the local review confirmation.
-5. Record the reviewed commit and preview URL. Read the [Vercel Deployment Protection documentation](https://vercel.com/docs/deployment-protection) and [Preview environment documentation](https://vercel.com/docs/environment-variables/manage-across-environments) for platform setup.
+1. Use the dedicated review project and its Vercel hostname. Keep Vercel Deployment Protection enabled where available and keep the official giving domain disconnected. The app itself requires authentication on the configured demo hostname.
+2. Set the four demo values above in the environment serving `fundraiser-bdm-host.vercel.app`. Use Production scope if that alias serves a Production deployment of the review project. Use Preview scope for a Preview deployment and substitute its exact hostname. Redeploy after setting the variables.
+3. Verify signed-out requests to `/` and `/api/campaign` are blocked. Sign in and check the demo labels, $50,000 goal, $28,450 raised, 56.9% funded, 186 fictional contributions and $21,550 remaining. Verify pagination, animations, checkout and carousels on desktop and mobile.
+4. Keep the official campaign on a separate live project with the live settings above. The review deployment cannot serve demo content on the official custom giving domain.
 
 ## Official launch checklist
 
