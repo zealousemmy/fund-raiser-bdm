@@ -1,3 +1,4 @@
+import { readCampaignConfig } from '../lib/campaign-config';
 import GivingForm from '../components/giving-form';
 import InitiativeCarousel from '../components/initiative-carousel';
 import Navigation from '../components/navigation';
@@ -34,6 +35,8 @@ const socials = [
   { label: 'YouTube', href: 'https://www.youtube.com/@BibleDavids', icon: <><rect x="3" y="6" width="18" height="12" rx="3" /><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" /></> },
 ];
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   const campaignUrl = encodeURIComponent('https://give.bibledavids.org/');
   return <>
@@ -50,7 +53,7 @@ export default function Home() {
             <p className="eyebrow">The $50,000 fundraising campaign</p>
             <h1 id="campaign-title">Advance the Mission.<br /><em>Impact the Nations.</em></h1>
             <p className="hero-lede">Help Bible Davids Ministries carry the Gospel further through outreach, biblical teaching and discipleship.</p>
-            <GivingForm />
+            <GivingForm demo={readCampaignConfig().mode === 'demo'} />
           </div>
         </div>
       </section>

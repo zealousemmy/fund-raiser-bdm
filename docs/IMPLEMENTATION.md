@@ -62,4 +62,4 @@ The homepage uses a continuous photographic hero with a compact USD giving form,
 
 The footer links to the Facebook, Instagram and YouTube accounts published in the BDM theme and on the official homepage. The event photographs are authentic ministry imagery. Campaign reuse clearance remains pending.
 
-Opt-in demo mode runs only with `NODE_ENV=development` and `BDM_DEMO=1`. It serves 186 deterministic fictional gifts totalling $28,450. Both metrics and the donation feed carry demo labels. The checkout preview passes only the validated amount through the URL. Input fields have no submission endpoint and the preview has no access to payment credentials.
+Demo mode requires server-side `BDM_CAMPAIGN_MODE=demo` and `BDM_PAYMENTS_ENABLED=false`. It serves 186 deterministic fictional gifts totalling $28,450 in local development and Vercel Preview. Vercel Authentication is configured on the project before preview deployment. The demo never runs on Vercel Production, and developer gift simulation is restricted to local development. Both metrics and the donation feed carry demo labels. Checkout uses fixed sample donor details and keeps interactions in the browser.

@@ -7,11 +7,11 @@ export default function CheckoutPreview() {
   const [review, setReview] = useState(false);
 
   return <form className="checkout-form" autoComplete="off" onSubmit={event => { event.preventDefault(); setReview(true); }}>
-    <p className="preview-notice">Checkout preview. Use invented details only. Entries stay in this tab and clear when you leave.</p>
+    <p className="preview-notice">Demonstration checkout. These sample details stay in this tab.</p>
     <fieldset>
       <legend>Donor information</legend>
-      <label>Full name <input required placeholder="Sample Donor" /></label>
-      <label>Email address <input type="email" required placeholder="donor@example.com" /></label>
+      <label>Full name <input readOnly value="Sample Donor" /></label>
+      <label>Email address <input type="email" readOnly value="donor@example.com" /></label>
     </fieldset>
     <fieldset>
       <legend>Public display preferences</legend>
@@ -20,9 +20,9 @@ export default function CheckoutPreview() {
     </fieldset>
     <fieldset>
       <legend>Payment</legend>
-      <p>Payment fields will be available through the verified payment provider when campaign giving opens.</p>
+      <p>This demonstration uses no card details.</p>
       <button className="button" type="submit">Review preview</button>
-      {review && <p role="status">Preview reviewed. No donation was submitted and no payment was taken.</p>}
+      {review && <p role="status">Demonstration reviewed. No donation, payment or receipt was created.</p>}
     </fieldset>
   </form>;
 }

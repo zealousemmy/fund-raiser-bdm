@@ -5,3 +5,9 @@ node_modules/
 *.tsbuildinfo
 .DS_Store
 .vercel/
+
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc

@@ -9,3 +9,7 @@ Read README.md and docs/IMPLEMENTATION.md first. Keep this repository independen
 6. Test success, failure, pending, duplicate, refund, privacy and unavailable states. Browser-check desktop/mobile, then prepare a protected preview. No production release until approved.
 
 Report exact findings, changed files, tests, screenshots where available, preview URL and unresolved blockers. Do not imply payment readiness if integration is incomplete.
+
+## Vercel review and launch
+
+Set server-side `BDM_CAMPAIGN_MODE=demo` and `BDM_PAYMENTS_ENABLED=false` only in local development and the protected Vercel Preview environment. Enable Vercel system environment variables and enforce Vercel Authentication before deploying. Verify the signed-out access gate and the signed-in campaign page and API before reporting deployment complete. Developer gift simulation is local-only. Production must use `BDM_CAMPAIGN_MODE=live` and retain `BDM_PAYMENTS_ENABLED=false` pending verified integration and approval. Follow the official launch checklist in README.md before connecting the giving subdomain or releasing production.

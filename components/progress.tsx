@@ -109,7 +109,7 @@ export default function Progress({ live = false, children }: { live?: boolean; c
   return <>
     <section className="progress-section" id="progress" aria-labelledby="progress-title">
       <div className="shell progress-layout">
-        <div><p className="eyebrow">{data.demo ? 'Development demo · Fictional figures' : 'Campaign progress'}</p>
+        <div><p className="eyebrow">{data.demo ? 'Demonstration data · Fictional figures' : 'Campaign progress'}</p>
           <h2 id="progress-title">{usd(data.goalCents)} <em>campaign goal.</em></h2>
           <p className="muted">USD · Bible Davids Ministries</p>
         </div>
@@ -127,14 +127,14 @@ export default function Progress({ live = false, children }: { live?: boolean; c
     <section className="activity" id="activity" aria-labelledby="activity-title">
       <div className="shell activity-layout">
         <div className="activity-copy">
-          <p className="eyebrow">{data.demo ? 'Development demo · Fictional gifts' : 'Campaign transparency'}</p>
+          <p className="eyebrow">{data.demo ? 'Demonstration data · Fictional gifts' : 'Campaign transparency'}</p>
           <h2 id="activity-title">See generosity<br /> in action.</h2>
           <p>Follow campaign contributions here. Names, gift amounts and times appear according to each giver’s preferences.</p>
           <dl className="activity-metrics" ref={activityView.target}>
             <div><dt>Raised in USD</dt><dd>{raised === null ? '—' : <AnimatedNumber value={raised} ready={activityView.entered} format={currency} />}</dd></div>
             <div><dt>{countLabel}</dt><dd>{data.giftCount === null ? '—' : <AnimatedNumber value={data.giftCount} ready={activityView.entered} format={integer} />}</dd></div>
           </dl>
-          {data.demo && <div className="demo-controls"><button type="button" className="button outline" disabled={pending || query.simulated >= (data.maxSimulatedGifts ?? 0)} onClick={simulate}>Simulate a fictional $125 gift</button></div>}
+          {Boolean(data.maxSimulatedGifts) && <div className="demo-controls"><button type="button" className="button outline" disabled={pending || query.simulated >= (data.maxSimulatedGifts ?? 0)} onClick={simulate}>Simulate a fictional $125 gift</button></div>}
           {!live && <a className="text-link" href="/live">Open live display <span aria-hidden="true">↗</span></a>}
         </div>
         <div className="activity-feed">
