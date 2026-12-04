@@ -2,20 +2,20 @@ import { campaign, type CampaignSnapshot } from './campaign.ts';
 
 // Fictional gifts in newest-first order. The reference clock stays fixed across refreshes.
 const recent = [
-  ['James & Elizabeth M.', 2500, 12],
+  ['James & Elizabeth M.', 7500, 12],
   ['Anonymous', 500, 38],
   ['Daniel Williams', 1000, 74],
   ['Grace A.', 250, 119],
   ['Michael Johnson', 750, 207],
   ['Sarah Thompson', 100, 286],
-  ['Anonymous', 5000, 403],
+  ['Anonymous', 25000, 403],
   ['Samuel O.', 300, 627],
   ['Rebecca Mitchell', 150, 891],
-  ['David & Mary K.', 1000, 1328],
+  ['David & Mary K.', 6000, 1328],
   ['Anonymous', 50, 1487],
   ['Joseph Anderson', 500, 1740],
   ['Esther B.', 200, 2014],
-  ['Jonathan Smith', 1500, 2340],
+  ['Jonathan Smith', 11500, 2340],
   ['Anonymous', 100, 2745],
 ] as const;
 

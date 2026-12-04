@@ -11,19 +11,19 @@ test('demo totals reconcile to the deterministic fictional gifts', () => {
   assert.equal(new Set(snapshot.gifts.map(gift => gift.id)).size, 186);
   assert.equal(snapshot.giftCount, snapshot.gifts.length);
   assert.equal(snapshot.raisedCents, snapshot.gifts.reduce((sum, gift) => sum + gift.amountCents, 0));
-  assert.equal(snapshot.raisedCents, 2_845_000);
-  assert.equal(snapshot.goalCents - snapshot.raisedCents, 2_155_000);
-  assert.equal((snapshot.raisedCents / snapshot.goalCents * 100).toFixed(1), '56.9');
+  assert.equal(snapshot.raisedCents, 6_845_000);
+  assert.equal(snapshot.goalCents - snapshot.raisedCents, 18_155_000);
+  assert.equal((snapshot.raisedCents / snapshot.goalCents * 100).toFixed(2), '27.38');
   assert(snapshot.gifts.some(gift => gift.displayName === 'Anonymous'));
   assert(snapshot.gifts.some(gift => gift.displayName !== 'Anonymous'));
   assert(snapshot.gifts.every(gift => Date.parse(gift.receivedAt) < Date.parse(snapshot.asOf)));
   assert(snapshot.gifts.every((gift, index) => index === 0 || gift.receivedAt < snapshot.gifts[index - 1].receivedAt));
   assert.deepEqual(snapshot.gifts.slice(0, 15).map(gift => [gift.displayName, gift.amountCents / 100]), [
-    ['James & Elizabeth M.', 2500], ['Anonymous', 500], ['Daniel Williams', 1000],
+    ['James & Elizabeth M.', 7500], ['Anonymous', 500], ['Daniel Williams', 1000],
     ['Grace A.', 250], ['Michael Johnson', 750], ['Sarah Thompson', 100],
-    ['Anonymous', 5000], ['Samuel O.', 300], ['Rebecca Mitchell', 150],
-    ['David & Mary K.', 1000], ['Anonymous', 50], ['Joseph Anderson', 500],
-    ['Esther B.', 200], ['Jonathan Smith', 1500], ['Anonymous', 100],
+    ['Anonymous', 25000], ['Samuel O.', 300], ['Rebecca Mitchell', 150],
+    ['David & Mary K.', 6000], ['Anonymous', 50], ['Joseph Anderson', 500],
+    ['Esther B.', 200], ['Jonathan Smith', 11500], ['Anonymous', 100],
   ]);
 });
 
@@ -45,7 +45,7 @@ test('gift pagination covers all fixtures in order with six rows and stable hist
   const fresh = demoSnapshot(1);
   const first = paginateGifts(fresh, fresh.gifts, 1, '1');
   assert.equal(first.gifts[0].id, 'demo-simulated-1');
-  assert.equal(first.raisedCents, 2_857_500);
+  assert.equal(first.raisedCents, 6_857_500);
   assert.equal(first.giftCount, 187);
   const historical = paginateGifts(fresh, base.gifts, 2, '0');
   assert.deepEqual(historical.gifts, all[1].gifts);

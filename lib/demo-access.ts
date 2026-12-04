@@ -6,13 +6,18 @@ function digest(value: string) {
 }
 
 export function checkDemoAccess(request: Request, config: ReturnType<typeof readCampaignConfig>) {
-  if (config.mode !== 'demo' || config.simulationEnabled) return null;
+  if (config.mode !== 'demo') return null;
 
   const headers = {
     'Cache-Control': 'private, no-store',
     'X-Robots-Tag': 'noindex, nofollow, noarchive',
   };
   const host = request.headers.get('host')?.toLowerCase();
+  if (config.simulationEnabled) {
+    return /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(host ?? '')
+      ? null
+      : new Response('Not found', { status: 404, headers });
+  }
   const allowedHost = config.hostname === '127.0.0.1'
     ? host?.replace(/:\d+$/, '') === config.hostname
     : host === config.hostname;

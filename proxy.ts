@@ -4,7 +4,7 @@ import { checkDemoAccess } from './lib/demo-access';
 
 export function proxy(request: NextRequest) {
   const config = readCampaignConfig();
-  if (config.mode !== 'demo' || config.simulationEnabled) return NextResponse.next();
+  if (config.mode !== 'demo') return NextResponse.next();
 
   const denied = checkDemoAccess(request, config);
   if (denied) return denied;

@@ -1,10 +1,10 @@
 // Read from server routes, Server Components and Proxy at request time.
 export function readCampaignConfig(env = process.env) {
-  const mode = env.BDM_CAMPAIGN_MODE;
-  const payments = env.BDM_PAYMENTS_ENABLED;
   const hostname = env.BDM_DEMO_HOSTNAME;
   const password = env.BDM_DEMO_PASSWORD;
-  const localDevelopment = env.NODE_ENV === 'development' && !env.VERCEL && !hostname && !password;
+  const localDevelopment = env.NODE_ENV === 'development' && !env.VERCEL && !env.VERCEL_ENV && !hostname && !password;
+  const mode = env.BDM_CAMPAIGN_MODE ?? (localDevelopment ? 'demo' : undefined);
+  const payments = env.BDM_PAYMENTS_ENABLED ?? (localDevelopment ? 'false' : undefined);
   const hostedDemo = hostname && /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app|127\.0\.0\.1)$/.test(hostname)
     && password && /^[A-Za-z0-9_-]{32,128}$/.test(password);
 

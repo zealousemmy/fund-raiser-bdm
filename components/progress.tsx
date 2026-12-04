@@ -7,7 +7,7 @@ import AnimatedNumber, { AnimatedProgress, useEnterViewport } from './animated-n
 import { pageNumbers } from '../lib/gift-page';
 
 const currency = (value: number) => usd(Math.round(value));
-const percentage = (value: number) => value.toFixed(1) + '%';
+const percentage = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%';
 const integer = (value: number) => Math.round(value).toLocaleString('en-US');
 const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
@@ -27,7 +27,7 @@ function relativeTime(date: string, clock: number) {
   return relative.format(-Math.floor(minutes / 1440), 'day');
 }
 
-export default function Progress({ live = false, children }: { live?: boolean; children?: ReactNode }) {
+export default function Progress({ live = false, givingForm }: { live?: boolean; givingForm?: ReactNode }) {
   const [data, setData] = useState<CampaignSnapshot>(unavailableSnapshot);
   const [query, setQuery] = useState({ page: 1, view: '', simulated: 0 });
   const [now, setNow] = useState(0);
@@ -37,7 +37,6 @@ export default function Progress({ live = false, children }: { live?: boolean; c
   const latest = useRef<PublicGift[]>([]);
   const highlightedIds = useRef(new Set<string>());
   const progressView = useEnterViewport();
-  const activityView = useEnterViewport<HTMLDListElement>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -104,40 +103,32 @@ export default function Progress({ live = false, children }: { live?: boolean; c
   const raised = data.state === 'verified' ? data.raisedCents : null;
   const funded = raised === null ? null : 100 * raised / data.goalCents;
   const date = data.demo && data.asOf ? Date.parse(data.asOf) : now;
-  const countLabel = data.demo ? 'Sample contributions' : 'Confirmed contributions';
+  const countLabel = data.demo ? 'Fictional contributions' : 'Confirmed contributions';
 
-  return <>
-    <section className="progress-section" id="progress" aria-labelledby="progress-title">
-      <div className="shell progress-layout">
-        <div><p className="eyebrow">{data.demo ? 'Demonstration data · Fictional figures' : 'Campaign progress'}</p>
-          <h2 id="progress-title">{usd(data.goalCents)} <em>campaign goal.</em></h2>
-          <p className="muted">USD · Bible Davids Ministries</p>
-        </div>
-        <div className="progress-details" ref={progressView.target}>
-          {raised !== null && funded !== null ? <>
-            <div className="progress-heading"><strong><AnimatedNumber value={raised} ready={progressView.entered} format={currency} /> raised</strong><span><AnimatedNumber value={funded} ready={progressView.entered} format={percentage} /> funded</span></div>
-            <AnimatedProgress value={funded} ready={progressView.entered} />
-            <div className="progress-meta"><span><AnimatedNumber value={data.giftCount ?? 0} ready={progressView.entered} format={integer} /> {countLabel.toLowerCase()}</span><span><AnimatedNumber value={Math.max(0, data.goalCents - raised)} ready={progressView.entered} format={currency} /> remaining</span></div>
-          </> : <p role="status">{failed || data.state === 'unavailable' ? 'Campaign updates are temporarily unavailable.' : 'Verified totals will appear here once available.'}</p>}
-        </div>
-        {!live && <a className="button" href="#give">Give now <span aria-hidden="true">↗</span></a>}
-      </div>
-    </section>
-    {children}
-    <section className="activity" id="activity" aria-labelledby="activity-title">
-      <div className="shell activity-layout">
+  return <section className="activity campaign-progress" id="progress" aria-labelledby="progress-title">
+      <div className={live ? 'activity-layout' : 'shell activity-layout activity-layout--giving'}>
         <div className="activity-copy">
-          <p className="eyebrow">{data.demo ? 'Demonstration data · Fictional gifts' : 'Campaign transparency'}</p>
-          <h2 id="activity-title">See generosity<br /> in action.</h2>
-          <p>Follow campaign contributions here. Names, gift amounts and times appear according to each giver’s preferences.</p>
-          <dl className="activity-metrics" ref={activityView.target}>
-            <div><dt>Raised in USD</dt><dd>{raised === null ? '—' : <AnimatedNumber value={raised} ready={activityView.entered} format={currency} />}</dd></div>
-            <div><dt>{countLabel}</dt><dd>{data.giftCount === null ? '—' : <AnimatedNumber value={data.giftCount} ready={activityView.entered} format={integer} />}</dd></div>
-          </dl>
+          <p className="eyebrow">{data.demo ? 'Demonstration data · Fictional contributions' : 'Campaign progress'}</p>
+          <h2 id="progress-title">{usd(data.goalCents)} <em>mission seed.</em></h2>
+          {!live && <p>Campaign gifts would strengthen the ministry’s capacity for 2027 through evangelism, media, technology, discipleship and day-to-day operations.</p>}
+          <div className="progress-details" ref={progressView.target}>
+            {raised !== null && funded !== null ? <>
+              <div className="progress-heading">
+                <strong><AnimatedNumber value={raised} ready={progressView.entered} format={currency} /> <span className="raised-caption">raised</span></strong>
+                <span><AnimatedNumber value={funded} ready={progressView.entered} format={percentage} /> funded</span>
+              </div>
+              <AnimatedProgress value={funded} ready={progressView.entered} />
+              <div className="progress-meta">
+                <span><AnimatedNumber value={data.giftCount ?? 0} ready={progressView.entered} format={integer} /> {countLabel.toLowerCase()}</span>
+                <span><AnimatedNumber value={Math.max(0, data.goalCents - raised)} ready={progressView.entered} format={currency} /> remaining</span>
+              </div>
+            </> : <p role="status">{failed || data.state === 'unavailable' ? 'Campaign updates are temporarily unavailable.' : 'Verified totals will appear here once available.'}</p>}
+          </div>
           {Boolean(data.maxSimulatedGifts) && <div className="demo-controls"><button type="button" className="button outline" disabled={pending || query.simulated >= (data.maxSimulatedGifts ?? 0)} onClick={simulate}>Simulate a fictional $125 gift</button></div>}
-          {!live && <a className="text-link" href="/live">Open live display <span aria-hidden="true">↗</span></a>}
+          {!live && <a className="text-link" href="/live">Open live display</a>}
         </div>
-        <div className="activity-feed">
+        {givingForm && <aside className="progress-giving" aria-label="Campaign giving">{givingForm}</aside>}
+        <div className="activity-feed" id="activity">
           <h3>Recent contributions</h3>
           <div className="feed-update" aria-live="polite">{newer && <button className="text-button" type="button" onClick={() => navigate(1)} disabled={pending}>New contributions available · View latest</button>}{failed && 'Contribution updates are temporarily unavailable.'}</div>
           {raised !== null && data.gifts.length ? <>
@@ -158,6 +149,5 @@ export default function Progress({ live = false, children }: { live?: boolean; c
           </> : <p className="feed-empty">{pending ? 'Loading contributions…' : raised === null ? 'Public contributions will appear once verified campaign records are available.' : 'No contributions have been shared publicly yet.'}</p>}
         </div>
       </div>
-    </section>
-  </>;
+    </section>;
 }

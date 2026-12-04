@@ -7,7 +7,7 @@ export default function Live() {
       <div className="shell live-inner">
         <div className="live-top"><a href="/">← Campaign</a><Fullscreen /></div>
         <p className="eyebrow">Bible Davids Ministries</p>
-        <h1>Advance the Mission.<br /><em>Impact the Nations.</em></h1>
+        <h1>1 Million Souls <em>2027</em></h1>
         <Progress live />
       </div>
     </main>

@@ -10,6 +10,10 @@ Read README.md and docs/IMPLEMENTATION.md first. Keep this repository independen
 
 Report exact findings, changed files, tests, screenshots where available, preview URL and unresolved blockers. Do not imply payment readiness if integration is incomplete.
 
+## Local demo
+
+Use plain `npm run dev` for the local demo. Server-side defaults enable the fictional dataset and checkout on `localhost` and `127.0.0.1` at any development port. Explicit environment settings take precedence. Preserve the loopback check, verify the demo across two server starts, and keep production and Vercel outside the automatic defaults.
+
 ## Vercel review and launch
 
 Use the dedicated review project and configure all four server-side demo variables in README.md for the environment that serves its configured Vercel hostname. The app requires HTTP Basic authentication for the demo site and API. Verify signed-out access and signed-in figures before reporting deployment complete. Developer gift simulation is local-only. The official live project uses `BDM_CAMPAIGN_MODE=live` and `BDM_PAYMENTS_ENABLED=false` pending verified integration and approval. Follow the official launch checklist before connecting the giving subdomain or releasing production.

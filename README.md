@@ -1,6 +1,6 @@
 # BDM Giving
 
-Independent development preview for Bible Davids Ministries’ proposed $50,000 USD fundraising campaign.
+Independent development preview for Bible Davids Ministries’ proposed **1 Million Souls 2027** mission and $250,000 USD Mission Seed Campaign. See the [Version 2 review notes](docs/VERSION-2.md) for the creative direction, asset sources and approval dependencies.
 
 ## Run locally
 
@@ -8,12 +8,12 @@ Requires Node 22.18 or later in the Node 22 line and npm.
 
 ```sh
 npm ci
-npm run dev -- --hostname 127.0.0.1
+npm run dev
 ```
 
-Open http://127.0.0.1:3000 on the machine running the server.
+Open http://localhost:3000 or http://127.0.0.1:3000. Use the port printed by Next.js if it selects a different one.
 
-Copy `.env.example` to `.env.local` to enable demonstrations. Local development includes a tab-scoped **Simulate a fictional $125 gift** control. Try it on page two to verify that the historical page stays in place. Run `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` before staging.
+Local `npm run dev` automatically serves fictional campaign figures and checkout on loopback. An environment file is optional. To exercise live mode locally, set `BDM_CAMPAIGN_MODE=live` in `.env.local` and restart. Explicit settings override the defaults, including values already loaded from `.env`. Local development includes a tab-scoped **Simulate a fictional $125 gift** control. Try it on page two to verify that the historical page stays in place. Run `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` before staging.
 
 ## Campaign configuration
 
@@ -26,13 +26,13 @@ Copy `.env.example` to `.env.local` to enable demonstrations. Local development 
 
 The hosted demo is independent of `VERCEL_ENV` and works in either Vercel Preview or Production on the dedicated review project. Set all four variables in the Vercel environment that serves the exact configured hostname. Demo hostnames must be a single project hostname under `.vercel.app` or `127.0.0.1` for local production tests. Hosted demo requests to other hosts return 404. Use the username `leadership` with the generated password and share it privately with reviewers. Use HTTPS on Vercel. Rotate the shared password after the review. Missing or invalid hosted settings keep fictional records and checkout unavailable. Live mode uses the verified adapter only, which currently has no connected source.
 
-Local development on loopback can use the two campaign variables alone. To test a production build locally, run `npm run build`, set the two demo campaign variables, set `BDM_DEMO_HOSTNAME=127.0.0.1` and export a throwaway generated `BDM_DEMO_PASSWORD`, then run `npm start -- --hostname 127.0.0.1`. Local gift simulation is available only in development without hosted credentials.
+The automatic demo defaults apply only to development outside Vercel without hosted demo credentials. To test a production build locally, run `npm run build`, set the two demo campaign variables, set `BDM_DEMO_HOSTNAME=127.0.0.1` and export a throwaway generated `BDM_DEMO_PASSWORD`, then run `npm start -- --hostname 127.0.0.1`. Local gift simulation is available only in development without hosted credentials.
 
 ## Protected Vercel review
 
 1. Use the dedicated review project and its Vercel hostname. Keep Vercel Deployment Protection enabled where available and keep the official giving domain disconnected. The app itself requires authentication on the configured demo hostname.
 2. Set the four demo values above in the environment serving `fundraiser-bdm-host.vercel.app`. Use Production scope if that alias serves a Production deployment of the review project. Use Preview scope for a Preview deployment and substitute its exact hostname. Redeploy after setting the variables.
-3. Verify signed-out requests to `/` and `/api/campaign` are blocked. Sign in and check the demo labels, $50,000 goal, $28,450 raised, 56.9% funded, 186 fictional contributions and $21,550 remaining. Verify pagination, animations, checkout and carousels on desktop and mobile.
+3. Verify signed-out requests to `/` and `/api/campaign` are blocked. Sign in and check the demo labels, $250,000 goal, $68,450 raised, 27.38% funded, 186 fictional contributions and $181,550 remaining. Verify pagination, animations, checkout and carousels on desktop and mobile.
 4. Keep the official campaign on a separate live project with the live settings above. The review deployment cannot serve demo content on the official custom giving domain.
 
 ## Official launch checklist

@@ -36,6 +36,23 @@ test('missing, invalid and conflicting settings fail closed', () => {
   }
 });
 
+test('local development defaults to demo and restricts access to loopback on any port', () => {
+  const env = { NODE_ENV: 'development' };
+  const config = readCampaignConfig(env);
+  assert.deepEqual(config, { mode: 'demo', simulationEnabled: true });
+  for (const host of ['localhost', 'localhost:3090', '127.0.0.1:3001']) {
+    assert.equal(checkDemoAccess(new Request(`http://${host}`, { headers: { host } }), config), null);
+  }
+  for (const host of ['give.bibledavids.org', 'localhost.example.com', '192.168.1.2:3000']) {
+    assert.equal(checkDemoAccess(new Request(`http://${host}`, { headers: { host } }), config).status, 404);
+  }
+  assert.equal(readCampaignConfig({ ...env, BDM_CAMPAIGN_MODE: 'live' }).mode, 'live');
+  assert.equal(readCampaignConfig({ ...env, BDM_PAYMENTS_ENABLED: 'true' }).mode, 'unconfigured');
+  assert.equal(readCampaignConfig({ ...env, VERCEL: '1' }).mode, 'unconfigured');
+  assert.equal(readCampaignConfig({ ...env, VERCEL_ENV: 'preview' }).mode, 'unconfigured');
+  assert.equal(readCampaignConfig({ NODE_ENV: 'production' }).mode, 'unconfigured');
+});
+
 test('live selects the verified source even when unused demo settings are present', () => {
   assert.deepEqual(readCampaignConfig({ ...hosted, BDM_CAMPAIGN_MODE: 'live' }), {
     mode: 'live',

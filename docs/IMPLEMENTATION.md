@@ -1,7 +1,7 @@
 # MVP implementation contract
 
 ## Campaign
-Goal 5,000,000 USD cents. General ministry support includes Feed the Nations, Supernatural Television, Hotspot discipleship and its app, ministry applications, digital infrastructure, outreach and operations. Do not invent allocations, donor counts, impact metrics, tax claims, dates or urgency. Confirm public copy with ministry.
+The campaign goal is 25,000,000 USD cents, configured in `lib/campaign.ts`. General ministry support includes Feed the Nations, Supernatural Television, Hotspot discipleship and its app, ministry applications, digital infrastructure, outreach and operations. Do not invent allocations, donor counts, impact metrics, tax claims, dates or urgency. Confirm public copy with ministry.
 
 ## Proposed architecture
 Next.js standalone on Vercel, give.bibledavids.org via Cloudflare after approval. MongoDB Atlas is proposed but not connected. Prefer existing authoritative provider records; if WordPress must bridge, make a separate minimal plugin with authenticated server-to-server requests, not theme edits. If provider supports campaign-specific hosted checkout, use it. Otherwise report dependency and do not enable giving.
@@ -62,4 +62,4 @@ The homepage uses a continuous photographic hero with a compact USD giving form,
 
 The footer links to the Facebook, Instagram and YouTube accounts published in the BDM theme and on the official homepage. The event photographs are authentic ministry imagery. Campaign reuse clearance remains pending.
 
-Demo mode requires server-side `BDM_CAMPAIGN_MODE=demo` and `BDM_PAYMENTS_ENABLED=false`. A hosted demo also requires its exact Vercel hostname and a generated secret as documented in README.md. App-level authentication covers the site and API independently of the deployment target. The official custom domain cannot serve demo records. The 186 deterministic fictional gifts total $28,450. Developer gift simulation is restricted to local development. Both metrics and the donation feed carry demo labels. Checkout uses fixed sample donor details and keeps interactions in the browser.
+Local development defaults to demo mode on loopback. A hosted demo requires server-side `BDM_CAMPAIGN_MODE=demo`, `BDM_PAYMENTS_ENABLED=false`, its exact Vercel hostname and a generated secret as documented in README.md. App-level authentication covers the site and API independently of the deployment target. The official custom domain cannot serve demo records. The 186 deterministic fictional gifts total $68,450. Developer gift simulation is restricted to local development. Both metrics and the donation feed carry demo labels. Checkout uses fixed sample donor details and keeps interactions in the browser.

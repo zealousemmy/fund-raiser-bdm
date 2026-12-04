@@ -1,4 +1,4 @@
-export const presetDollars = [50, 100, 250, 500, 1000, 2500] as const;
+export const presetDollars = [50, 100, 250, 500, 1000, 5000] as const;
 
 export function parseUsdAmount(value: string): number | null {
   const match = /^(\d{1,9})(?:\.(\d{1,2}))?$/.exec(value.trim());
