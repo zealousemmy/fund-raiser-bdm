@@ -359,13 +359,19 @@ main :is(.story, .stories) .text-link { color: var(--bdm-red-hover); }
 .tier-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 23px; margin-top: 13px; }
 .tier-footer p { margin: 0; font-size: .85rem; }
 .tier-footer .text-link { color: var(--bdm-red-hover); display: inline-flex; align-items: center; min-height: 44px; }
-.appreciation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 5vw, 60px); }
-.appreciation-list article { border-top: 1px solid var(--line); padding-top: 15px; }
-.appreciation-list img { width: 100%; height: auto; margin-bottom: 15px; }
-.appreciation-list p { max-width: 53ch; margin-top: 8px; }
-.appreciation-eligibility { font-weight: 750; font-size: .88rem; }
+.appreciation .section-intro { max-width: none; text-align: center; }
+.appreciation .section-intro > p:last-child:not(.eyebrow) { max-width: 64ch; margin-inline: auto; }
+.appreciation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.5vw, 34px); }
+.appreciation-list article { background: var(--white); border-radius: 10px; overflow: hidden; }
+.appreciation-image { display: grid; place-items: center; aspect-ratio: 4 / 3; }
+.appreciation-image img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.appreciation-image--personalised-pillow img { width: 88%; height: 82%; }
+.appreciation-copy { padding: 0 clamp(18px, 3vw, 38px) clamp(24px, 3vw, 38px); }
+.appreciation-copy p { max-width: 53ch; margin-top: 10px; }
+.appreciation-eligibility { color: var(--bdm-red-hover); font-weight: 750; font-size: .88rem; }
+.appreciation-signoff { text-align: center; margin-top: clamp(24px, 3vw, 38px); }
 .appreciation-note { font-size: .87rem; }
-.appreciation .section-intro > p { max-width: 64ch; }
+.appreciation-thanks { font-weight: 700; }
 .stories { background: var(--white); }
 .stories-layout .editorial-image img { border-radius: 7px; aspect-ratio: 1.48; }
 .testimony-report blockquote p { font-family: var(--serif); }

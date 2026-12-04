@@ -211,7 +211,7 @@ type AppreciationGift = {
   description: string;
   minimumCents?: number;
   eligibilityNote?: string;
-  photo?: Photograph;
+  photo?: Photograph & { width: number; height: number };
   approved: boolean;
   available: boolean;
   shippingNote?: string;
@@ -222,26 +222,29 @@ export const appreciationGifts: AppreciationGift[] = [
     id: '4d-box',
     title: 'The 4D Ministry Gift Box',
     description:
-      'Books and ministry resources on deliverance, discipleship, destiny and dominion.',
+      'A specially curated collection of ministry books and resources covering deliverance, discipleship, destiny and dominion, designed to encourage and strengthen your walk with God.',
     minimumCents: 100000,
     approved: false,
     available: false,
     photo: {
-      src: '/media/gife-box.png',
+      src: '/media/appreciation-4d-gift-box.webp',
       alt: 'A box containing books and ministry resources on deliverance, discipleship, destiny and dominion',
+      width: 1844,
+      height: 650,
     },
   },
   {
     id: 'personalised-pillow',
-    title: 'Personalised gift of appreciation',
+    title: 'Your Personalised Keepsake',
     description:
-      'A customised pillow offered as a personal thank-you for standing with the mission.',
-    eligibilityNote: 'Eligibility to be confirmed.',
+      'A customised pillow prepared as a heartfelt expression of gratitude for standing with Bible Davids Ministries and its vision.',
     approved: false,
     available: false,
     photo: {
       src: '/media/gift-box-2.png',
-      alt: 'A box containing books and ministry resources on deliverance, discipleship, destiny and dominion',
+      alt: 'Two personalised pillows, one with a portrait and one with a ministry thank-you message',
+      width: 1383,
+      height: 1203,
     },
   },
 ];

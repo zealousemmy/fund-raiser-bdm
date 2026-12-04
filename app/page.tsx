@@ -261,39 +261,53 @@ export default async function Home({
             <div className='section-intro'>
               <h2 id='appreciation-title'>A gift from our hearts to yours.</h2>
               <p>
-                Two ways Bible Davids Ministries hopes to thank campaign
-                partners.
+                As a heartfelt expression of our gratitude, we have prepared
+                special ministry gifts to celebrate your partnership and
+                encourage your walk with God.
               </p>
             </div>
             <div className='appreciation-list'>
               {appreciationGifts.map((gift) => (
                 <article key={gift.id}>
                   {gift.photo && (
-                    <img
-                      src={gift.photo.src}
-                      alt={gift.photo.alt}
-                      width='960'
-                      height='640'
-                      loading='lazy'
-                    />
+                    <div className={`appreciation-image appreciation-image--${gift.id}`}>
+                      <img
+                        src={gift.photo.src}
+                        alt={gift.photo.alt}
+                        width={gift.photo.width}
+                        height={gift.photo.height}
+                        loading='lazy'
+                      />
+                    </div>
                   )}
-                  <h3>{gift.title}</h3>
-                  <p>{gift.description}</p>
-                  <p className='appreciation-eligibility'>
-                    {gift.minimumCents !== undefined
-                      ? `${gift.approved ? 'Eligibility' : 'Proposed eligibility'}: gifts of ${usd(gift.minimumCents)} or more.`
-                      : gift.eligibilityNote}
-                  </p>
-                  {gift.approved && gift.shippingNote && (
-                    <p>{gift.shippingNote}</p>
-                  )}
+                  <div className='appreciation-copy'>
+                    <h3>{gift.title}</h3>
+                    <p>{gift.description}</p>
+                    {gift.minimumCents !== undefined ? (
+                      <p className='appreciation-eligibility'>
+                        {gift.approved ? 'Eligibility' : 'Proposed eligibility'}: Gifts of {usd(gift.minimumCents)} or more.
+                      </p>
+                    ) : gift.eligibilityNote && (
+                      <p className='appreciation-eligibility'>{gift.eligibilityNote}</p>
+                    )}
+                    {gift.approved && gift.shippingNote && (
+                      <p>{gift.shippingNote}</p>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
-            <p className='muted appreciation-note'>
-              Gift availability, eligibility and shipping are subject to
-              ministry approval.
-            </p>
+            <div className='appreciation-signoff'>
+              {appreciationGifts.some(gift => !gift.approved) && (
+                <p className='muted appreciation-note'>
+                  Gift availability, eligibility and fulfilment are subject to
+                  ministry approval.
+                </p>
+              )}
+              <p className='appreciation-thanks'>
+                Thank you for standing with us as we take the Gospel to the nations.
+              </p>
+            </div>
           </div>
         </section>
 
